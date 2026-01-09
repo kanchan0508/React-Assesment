@@ -1,0 +1,153 @@
+.note-form {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+}
+
+.note-form-group {
+    margin-bottom: var(--spacing-lg);
+}
+
+.note-form-group:last-of-type {
+    margin-bottom: var(--spacing-xl);
+}
+
+.note-form-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.note-form-label .required {
+    color: var(--error-color);
+    margin-left: var(--spacing-xs);
+}
+
+.note-form-input,
+.note-form-textarea {
+    width: 100%;
+    padding: var(--spacing-md);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    transition: all var(--transition-fast);
+}
+
+.note-form-input::placeholder,
+.note-form-textarea::placeholder {
+    color: var(--text-muted);
+}
+
+.note-form-input:hover,
+.note-form-textarea:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.note-form-input:focus,
+.note-form-textarea:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.note-form-input.error {
+    border-color: var(--error-color);
+    background: var(--error-bg);
+}
+
+.note-form-input.error:focus {
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
+.note-form-textarea {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* Error message */
+.note-form-error {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    margin-top: var(--spacing-sm);
+    color: var(--error-color);
+    font-size: 0.8rem;
+    font-weight: 500;
+    animation: shake 0.3s ease-in-out;
+}
+
+.note-form-error svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-4px);
+    }
+
+    75% {
+        transform: translateX(4px);
+    }
+}
+
+/* Submit button */
+.note-form-submit {
+    width: 100%;
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: var(--accent-primary);
+    border: none;
+    border-radius: var(--radius-md);
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+}
+
+.note-form-submit:hover:not(:disabled) {
+    background: var(--accent-secondary);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-glow);
+}
+
+.note-form-submit:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.note-form-submit:disabled {
+    background: var(--text-muted);
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.note-form-submit svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Character count */
+.note-form-char-count {
+    text-align: right;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: var(--spacing-xs);
+}
